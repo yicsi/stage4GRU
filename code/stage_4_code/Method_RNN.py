@@ -1,5 +1,5 @@
 '''
-LSTM method for Stage 4 IMDb text classification.
+GRU method for Stage 4 IMDb text classification.
 '''
 
 import os
@@ -59,7 +59,7 @@ class Method_RNN(method, nn.Module):
             embedding_dim=128,
             padding_idx=0
         )
-        self.rnn = nn.LSTM(
+        self.rnn = nn.GRU(
             input_size=128,
             hidden_size=self.hidden_size,
             batch_first=True,
@@ -79,7 +79,7 @@ class Method_RNN(method, nn.Module):
             batch_first=True,
             enforce_sorted=False
         )
-        packed_output, (hidden, _) = self.rnn(packed)
+        packed_output, hidden = self.rnn(packed)
         output, _ = pad_packed_sequence(packed_output, batch_first=True)
 
         if self.bidirectional:
@@ -218,9 +218,9 @@ class Method_RNN(method, nn.Module):
         plt.plot(epochs, test_losses, label='Test Loss')
         plt.xlabel('Epoch')
         plt.ylabel('Loss')
-        plt.title('IMDb LSTM Train vs Test Loss Curve')
+        plt.title('IMDb GRU Train vs Test Loss Curve')
         plt.legend()
-        plt.savefig(save_folder + 'lstm_text_classification_loss_curve.png')
+        plt.savefig(save_folder + 'gru_text_classification_loss_curve.png')
         plt.close()
 
         plt.figure()
@@ -228,9 +228,9 @@ class Method_RNN(method, nn.Module):
         plt.plot(epochs, test_accs, label='Test Accuracy')
         plt.xlabel('Epoch')
         plt.ylabel('Accuracy')
-        plt.title('IMDb LSTM Train vs Test Accuracy Curve')
+        plt.title('IMDb GRU Train vs Test Accuracy Curve')
         plt.legend()
-        plt.savefig(save_folder + 'lstm_text_classification_accuracy_curve.png')
+        plt.savefig(save_folder + 'gru_text_classification_accuracy_curve.png')
         plt.close()
 
     def test(self, X):

@@ -47,8 +47,8 @@ if __name__ == '__main__':
     loaded_data = dataset.load()
 
     method = Method_RNN(
-        'LSTM',
-        'bidirectional LSTM for text classification',
+        'GRU',
+        'bidirectional GRU for text classification',
         vocab_size=loaded_data['vocab_size']
     )
     method.max_epoch = max_epoch
@@ -56,11 +56,11 @@ if __name__ == '__main__':
 
     result_saver = Result_Saver('saver', '')
     result_saver.result_destination_folder_path = os.path.join(PROJECT_ROOT, 'result', 'stage_4_result') + os.sep
-    result_saver.result_destination_file_name = 'LSTM_text_classification_prediction_result'
+    result_saver.result_destination_file_name = 'GRU_text_classification_prediction_result'
 
     evaluate = Evaluate_Accuracy('accuracy', '')
 
-    print('************ Start Stage 4 LSTM Text Classification ************')
+    print('************ Start Stage 4 GRU Text Classification ************')
     result = method.run()
     result_saver.data = result
     result_saver.save()
@@ -72,4 +72,4 @@ if __name__ == '__main__':
     }
     accuracy = evaluate.evaluate()
     print('Final Accuracy:', accuracy)
-    print('************ Finish Stage 4 LSTM Text Classification ************')
+    print('************ Finish Stage 4 GRU Text Classification ************')

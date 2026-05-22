@@ -29,14 +29,14 @@ if __name__ == '__main__':
     loaded_data = dataset.load()
 
     method = Method_RNN_Generator(
-        'LSTM generator',
-        'LSTM for joke text generation',
+        'GRU generator',
+        'GRU for joke text generation',
         vocab_size=loaded_data['vocab_size']
     )
     method.max_epoch = max_epoch
     method.data = loaded_data
 
-    print('************ Start Stage 4 LSTM Text Generation ************')
+    print('************ Start Stage 4 GRU Text Generation ************')
     result = method.run()
 
     seeds = [
@@ -51,12 +51,12 @@ if __name__ == '__main__':
 
     result_folder = os.path.join(PROJECT_ROOT, 'result', 'stage_4_result')
     os.makedirs(result_folder, exist_ok=True)
-    with open(os.path.join(result_folder, 'LSTM_text_generation_examples.txt'), 'w', encoding='utf-8') as file:
+    with open(os.path.join(result_folder, 'GRU_text_generation_examples.txt'), 'w', encoding='utf-8') as file:
         for seed, text in generated_examples.items():
             file.write('Seed: ' + seed + '\n')
             file.write(text + '\n\n')
 
-    with open(os.path.join(result_folder, 'LSTM_text_generation_result_None'), 'wb') as file:
+    with open(os.path.join(result_folder, 'GRU_text_generation_result_None'), 'wb') as file:
         pickle.dump(
             {
                 'losses': result['losses'],
@@ -70,4 +70,4 @@ if __name__ == '__main__':
     for seed, text in generated_examples.items():
         print('Seed:', seed)
         print(text)
-    print('************ Finish Stage 4 LSTM Text Generation ************')
+    print('************ Finish Stage 4 GRU Text Generation ************')

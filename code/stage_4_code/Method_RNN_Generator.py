@@ -1,5 +1,5 @@
 '''
-LSTM method for Stage 4 joke text generation.
+GRU method for Stage 4 joke text generation.
 '''
 
 import os
@@ -46,7 +46,7 @@ class Method_RNN_Generator(method, nn.Module):
         self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
         print('Using device:', self.device)
         self.embedding = nn.Embedding(vocab_size, 128, padding_idx=0)
-        self.rnn = nn.LSTM(128, 160, batch_first=True)
+        self.rnn = nn.GRU(128, 160, batch_first=True)
         self.fc = nn.Linear(160, vocab_size)
         self.to(self.device)
 
@@ -103,9 +103,9 @@ class Method_RNN_Generator(method, nn.Module):
         plt.plot(range(1, len(losses) + 1), losses, label='Train Loss')
         plt.xlabel('Epoch')
         plt.ylabel('Loss')
-        plt.title('Joke LSTM Generation Training Loss')
+        plt.title('Joke GRU Generation Training Loss')
         plt.legend()
-        plt.savefig(save_folder + 'lstm_text_generation_loss_curve.png')
+        plt.savefig(save_folder + 'gru_text_generation_loss_curve.png')
         plt.close()
 
     def tokenize_seed(self, text):
