@@ -1,5 +1,5 @@
 '''
-RNN method for Stage 4 joke text generation.
+LSTM method for Stage 4 joke text generation.
 '''
 
 import os
@@ -44,8 +44,9 @@ class Method_RNN_Generator(method, nn.Module):
         nn.Module.__init__(self)
 
         self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        print('Using device:', self.device)
         self.embedding = nn.Embedding(vocab_size, 128, padding_idx=0)
-        self.rnn = nn.RNN(128, 160, batch_first=True)
+        self.rnn = nn.LSTM(128, 160, batch_first=True)
         self.fc = nn.Linear(160, vocab_size)
         self.to(self.device)
 
@@ -66,7 +67,9 @@ class Method_RNN_Generator(method, nn.Module):
             super().train(True)
             total_loss = 0.0
 
-            for batch_X, batch_y in loader:
+            print('Starting Epoch:', str(epoch + 1) + '/' + str(self.max_epoch), 'Batches:', len(loader))
+
+            for batch_index, (batch_X, batch_y) in enumerate(loader, start=1):
                 batch_X = batch_X.to(self.device)
                 batch_y = batch_y.to(self.device)
                 logits, _ = self.forward(batch_X)
@@ -77,6 +80,12 @@ class Method_RNN_Generator(method, nn.Module):
                 nn.utils.clip_grad_norm_(self.parameters(), 5.0)
                 optimizer.step()
                 total_loss += loss.item() * batch_X.size(0)
+                if batch_index == 1 or batch_index % 20 == 0 or batch_index == len(loader):
+                    print(
+                        'Epoch:', epoch + 1,
+                        'Batch:', str(batch_index) + '/' + str(len(loader)),
+                        'Batch Loss:', loss.item()
+                    )
 
             avg_loss = total_loss / len(dataset)
             losses.append(avg_loss)
@@ -94,9 +103,9 @@ class Method_RNN_Generator(method, nn.Module):
         plt.plot(range(1, len(losses) + 1), losses, label='Train Loss')
         plt.xlabel('Epoch')
         plt.ylabel('Loss')
-        plt.title('Joke RNN Generation Training Loss')
+        plt.title('Joke LSTM Generation Training Loss')
         plt.legend()
-        plt.savefig(save_folder + 'rnn_text_generation_loss_curve.png')
+        plt.savefig(save_folder + 'lstm_text_generation_loss_curve.png')
         plt.close()
 
     def tokenize_seed(self, text):
